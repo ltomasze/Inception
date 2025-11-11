@@ -6,8 +6,13 @@ services:
     container_name: inception_mariadb
     volumes:
       - /home/${LOGIN}/data/mariadb:/var/lib/mysql
+      - ../secrets:/run/secrets:ro
+    environment:
+      - MYSQL_ROOT_PASSWORD_FILE=/run/secrets/db_root_password.txt
+      - MYSQL_DATABASE=wordpress
+      - MYSQL_USER=wp_user
+      - MYSQL_PASSWORD_FILE=/run/secrets/db_password.txt
     restart: always
-
   wordpress:
     build: ./requirements/wordpress
     container_name: inception_wordpress
