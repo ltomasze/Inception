@@ -3,37 +3,50 @@
 services:
   mariadb:
     build: ./requirements/mariadb
-    container_name: inception_mariadb
+    container_name: mariadb
+    networks:
+      - inception_net
     volumes:
-      - /home/${LOGIN}/data/mariadb:/var/lib/mysql
-      - ../secrets:/run/secrets:ro
+      - mariadb_data:/var/lib/mysql
     environment:
-      - MYSQL_ROOT_PASSWORD_FILE=/run/secrets/db_root_password.txt
-      - MYSQL_DATABASE=wordpress
-      - MYSQL_USER=wp_user
-      - MYSQL_PASSWORD_FILE=/run/secrets/db_password.txt
-    restart: always
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
+      - MYSQL_USER=${MYSQL_USER}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+    restart: unless-stopped
+
   wordpress:
     build: ./requirements/wordpress
-    container_name: inception_wordpress
+    container_name: wordpress
+    networks:
+      - inception_net
+    volumes:
+      - wordpress_data:/var/www/html
+    environment:
+      - WORDPRESS_DB_HOST=mariadb
+      - WORDPRESS_DB_NAME=${MYSQL_DATABASE}
+      - WORDPRESS_DB_USER=${MYSQL_USER}
+      - WORDPRESS_DB_PASSWORD=${MYSQL_PASSWORD}
     depends_on:
       - mariadb
-    volumes:
-      - /home/${LOGIN}/data/wordpress:/var/www/html
-    restart: always
+    restart: unless-stopped
 
   nginx:
     build: ./requirements/nginx
-    container_name: inception_nginx
-    depends_on:
-      - wordpress
+    container_name: nginx
+    networks:
+      - inception_net
     ports:
       - "443:443"
     volumes:
-      - ./requirements/nginx/conf:/etc/nginx/conf.d
-      - /home/${LOGIN}/data/wordpress:/var/www/html:ro
-    restart: always
+      - wordpress_data:/var/www/html
+    depends_on:
+      - wordpress
+    restart: unless-stopped
+
+volumes:
+  mariadb_data:
+  wordpress_data:
 
 networks:
-  default:
-    driver: bridge
+  inception_net:

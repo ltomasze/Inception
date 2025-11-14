@@ -1,3 +1,7 @@
-FROM debian:bookworm-slim
-RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/lists/*
-CMD ["sleep", "infinity"]
+FROM debian:12
+
+RUN apt-get update && apt-get install -y nginx && rm -rf /var/lib/apt/lists/*
+
+EXPOSE 443
+
+CMD ["nginx", "-g", "daemon off;"]
