@@ -1,7 +1,0 @@
-To create certificate and private key in folder inception
-
-mkdir -p srcs/requirements/nginx/ssl && \
-openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
-    -keyout srcs/requirements/nginx/ssl/inception.key \
-    -out srcs/requirements/nginx/ssl/inception.crt \
-    -subj "/C=PL/ST=Mazovia/L=Warsaw/O=42/OU=ltomasze/CN=ltomasze.42.fr"
