@@ -23,7 +23,7 @@ clean:
 # -v (remove named volumes declared in the `volumes` section of the Compose file and anonymous volumes attached to containers)
 # -V (usuniećie powiązanych wolumenów zadeklarowanych w sekcji `volumes` pliku Compose)
 # --rmi all (remove all images used by any service)
-	rm -rf /home/${USER}/data/mariadb /home/${USER}/data/wordpress
+	sudo rm -rf /home/${USER}/data/mariadb /home/${USER}/data/wordpress
 # -rf (force removal of files and directories recursively)
 # -rf (wymuszone usunięcie plików i katalogów rekursywnie)
 all: up
