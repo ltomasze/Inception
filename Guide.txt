@@ -1,4 +1,4 @@
-1. rename or copy file .envExampleWithoutPassword for .env
+1. rename or copy file .envExample for .env
 2. in .env write your password for ROOT and WordPress.
 3. create certificate and private key in folder inception
 
