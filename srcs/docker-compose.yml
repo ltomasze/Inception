@@ -2,6 +2,7 @@
 
 services:
   mariadb:
+    image: mariadb:ltomasze
     build: ./requirements/mariadb
     container_name: mariadb
     networks:
@@ -16,6 +17,7 @@ services:
     restart: unless-stopped
 
   wordpress:
+    image: wordpress:ltomasze
     build: ./requirements/wordpress
     container_name: wordpress
     networks:
@@ -38,6 +40,7 @@ services:
     restart: unless-stopped
 
   nginx:
+    image: nginx:ltomasze
     build: ./requirements/nginx
     container_name: nginx
     networks:

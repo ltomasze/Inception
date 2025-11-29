@@ -1,12 +1,11 @@
 #!/bin/bash
 
-# Czekaj, aż baza danych będzie gotowa
 until mysql -h mariadb -u ${MYSQL_USER} -p${MYSQL_PASSWORD} -e "SELECT 1;" >/dev/null 2>&1; do
     echo "Waiting for database connection..."
     sleep 1
 done
 
-# Jeśli plik konfiguracyjny nie istnieje, stwórz go
+# If the configuration file does not exist, create it
 if [ ! -f "/var/www/html/wp-config.php" ]; then
     echo "Configuring WordPress: Creating wp-config.php..."
     wp config create --dbname=${MYSQL_DATABASE} \
@@ -16,7 +15,7 @@ if [ ! -f "/var/www/html/wp-config.php" ]; then
                      --allow-root
 fi
 
-# Jeśli WordPress nie jest zainstalowany (sprawdzając opcję w bazie), zainstaluj go
+# If WordPress is not installed (checking the option in the database), install it
 if ! wp core is-installed --allow-root; then
     echo "Configuring WordPress: Installing..."
     wp core install --url=${DOMAIN_NAME} \
@@ -32,6 +31,6 @@ else
     echo "WordPress is already installed."
 fi
 
-# Uruchom PHP-FPM na pierwszym planie
+# Run PHP-FPM in the foreground
 echo "Starting PHP-FPM..."
 exec php-fpm8.2 -F
