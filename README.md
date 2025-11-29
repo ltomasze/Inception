@@ -1,6 +1,6 @@
 # Inception
 
-This project sets up a web infrastructure consisting of Nginx, WordPress, and a MariaDB database using Docker Compose. The entire process is automated with a `Makefile`.
+This project must be completed on a Virtual Machine. It sets up a web infrastructure consisting of Nginx, WordPress, and a MariaDB database using Docker Compose. The entire process is automated with a `Makefile`.
 
 ## Getting Started
 
@@ -67,7 +67,7 @@ Use the credentials defined in your `.env` file (`WP_ADMIN_USER` and `WP_ADMIN_P
 
 # Inception (PL)
 
-Projekt ten uruchamia infrastrukturę webową składającą się z serwerów Nginx, WordPress oraz bazy danych MariaDB, korzystając z Docker Compose. Całość jest zautomatyzowana za pomocą `Makefile`.
+Ten projekt musi być zrealizowany na maszynie wirtualnej. Uruchamia on infrastrukturę webową składającą się z serwerów Nginx, WordPress oraz bazy danych MariaDB, korzystając z Docker Compose. Całość jest zautomatyzowana za pomocą `Makefile`.
 
 ## Uruchomienie
 
