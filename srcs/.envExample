@@ -1,0 +1,18 @@
+# Domain Name
+DOMAIN_NAME=ltomasze.42.fr
+
+# MariaDB Database Configuration
+MYSQL_DATABASE=wordpress
+MYSQL_USER=ltomasze
+MYSQL_PASSWORD=mdb42
+MYSQL_ROOT_PASSWORD=mdbroot42
+
+# WordPress Admin Configuration
+WP_ADMIN_USER=ltomasze
+WP_ADMIN_PASSWORD=wpa42
+WP_ADMIN_EMAIL=ltomasze@student.42.fr
+
+# WordPress User Configuration
+WP_USER=ltomasze
+WP_USER_PASSWORD=wpu42
+WP_USER_EMAIL=ltomasze@student.42.fr
